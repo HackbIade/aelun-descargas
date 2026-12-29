@@ -1,0 +1,37 @@
+name: Probar en Windows
+# Descarga la version publicada, la abre en Windows y guarda capturas. No hay tarjeta grafica: dibuja el procesador.
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: "Etiqueta de la version", required: true, default: "v0.1.0" }
+permissions: { contents: read }
+jobs:
+  probar:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Descargar y descomprimir
+        shell: pwsh
+        env: { GH_TOKEN: "${{ github.token }}", V: "${{ inputs.version }}" }
+        run: |
+          gh release download $env:V -R $env:GITHUB_REPOSITORY -p "Aelun-windows.zip"
+          Expand-Archive Aelun-windows.zip juego; dir juego; mkdir salida
+      - name: Abrir sin pantalla
+        shell: pwsh
+        run: |
+          $p = Start-Process juego\Aelun.exe "--headless --log-file $PWD\salida\sin_pantalla.txt --quit-after 3" -PassThru
+          if (-not $p.WaitForExit(240000)) { $p.Kill(); Write-Error "no termino" }
+          Get-Content salida\sin_pantalla.txt; if ($p.ExitCode -ne 0) { exit 1 }
+          if (-not (Select-String "Valle listo" salida\sin_pantalla.txt)) { exit 1 }
+      - name: Dibujar el inicio y el valle
+        shell: pwsh
+        run: |
+          foreach ($c in @("menu", "foto")) {
+            $p = Start-Process juego\Aelun.exe "--rendering-driver d3d12 --windowed --resolution 960x540 --audio-driver Dummy --log-file $PWD\salida\$c.txt -- --prueba=$c --salida=$PWD\salida\$c.png --ui" -PassThru
+            if (-not $p.WaitForExit(480000)) { $p.Kill(); Write-Host "$c no termino" }
+            Get-Content salida\$c.txt | Select-Object -First 40
+          }
+          if (-not (Test-Path salida\menu.png)) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: salida, path: salida }
