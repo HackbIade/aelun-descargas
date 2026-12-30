@@ -3,12 +3,12 @@ name: Probar en Windows
 on:
   workflow_dispatch:
     inputs:
-      version: { description: "Etiqueta de la version", required: true, default: "v0.1.0" }
+      version: { description: "Etiqueta de la version", required: true, default: "v0.1.1" }
 permissions: { contents: read }
 jobs:
   probar:
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - name: Descargar y descomprimir
         shell: pwsh
@@ -28,10 +28,10 @@ jobs:
         run: |
           foreach ($c in @("menu", "foto")) {
             $p = Start-Process juego\Aelun.exe "--rendering-driver d3d12 --windowed --resolution 960x540 --audio-driver Dummy --log-file $PWD\salida\$c.txt -- --prueba=$c --salida=$PWD\salida\$c.png --ui" -PassThru
-            if (-not $p.WaitForExit(480000)) { $p.Kill(); Write-Host "$c no termino" }
+            if (-not $p.WaitForExit(960000)) { $p.Kill(); Write-Host "$c no termino" }
             Get-Content salida\$c.txt | Select-Object -First 40
           }
-          if (-not (Test-Path salida\menu.png)) { exit 1 }
+          if (-not (Test-Path salida\menu.png) -or -not (Test-Path salida\foto.png)) { exit 1 }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: salida, path: salida }

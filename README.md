@@ -2,8 +2,8 @@
 
 RPG de fantasía y exploración en mundo abierto, para 1 a 4 jugadores. Para Mac, Windows de 64 bits y ROG Ally. Se juega con mando o con teclado y ratón, y a solas no necesita internet.
 
-- **[Descargar para Mac](https://github.com/HackbIade/aelun-descargas/releases/download/v0.1.0/Aelun-mac.zip)** (117 MB, chip Apple o Intel)
-- **[Descargar para Windows y ROG Ally](https://github.com/HackbIade/aelun-descargas/releases/download/v0.1.0/Aelun-windows.zip)** (94 MB)
+- **[Descargar para Mac](https://github.com/HackbIade/aelun-descargas/releases/download/v0.1.1/Aelun-mac.zip)** (117 MB, chip Apple o Intel)
+- **[Descargar para Windows y ROG Ally](https://github.com/HackbIade/aelun-descargas/releases/download/v0.1.1/Aelun-windows.zip)** (94 MB)
 
 ![Zhulin, la aldea del bambú](aldea.jpg)
 
@@ -33,5 +33,5 @@ Es una versión de prueba: todavía no se ha jugado en una ROG Ally ni entre un 
 
 SHA-256:
 
-- Mac: `c7e2df491c6a114b081c229609915dcd51353548233e9ae4dc3ef8ba89cde551`
-- Windows: `3342f77b7e310850c3d352ac9c4ea0c75f3a3311984ade722eef6e5c28d5bf97`
+- Mac: `992862d7d7350ebb6908594f956ecb065a38abf130ac53401906eab86e8c5213`
+- Windows: `a11593734f4d0c85375c0c047caa5077956ee4bbba2aecfc9a5ed48ded83b4e0`
